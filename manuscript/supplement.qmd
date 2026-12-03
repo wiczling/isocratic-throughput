@@ -28,6 +28,8 @@ format:
         \setlength{\tabcolsep}{3pt}
         \usepackage{longtable}
         \usepackage{array}
+        \usepackage{fancyhdr}
+        \renewcommand{\thepage}{S\arabic{page}}
 ---
 
 ```{r setup, include=FALSE}
@@ -106,6 +108,8 @@ df %>%
 
 # Table S2. Column Characteristic
 
+Columns considered in this study and their basic physicochemical properties.
+
 ```{r columns}
 column_df <- data.frame(
   No = 1:13,
@@ -168,10 +172,14 @@ column_df %>%
 
 # Figure S1. Raw data.
 
-![](../deliv/figures/manuscript/supplement/raw-data.pdf)
+Logarithm of the retention factor versus organic modifier content, stratified by column. Lines represent individual analyte retention profiles.
+
+![](../deliv/figures/manuscript/supplement/raw-data.png)
 {{< pagebreak >}}
 
 # Figure S2. Utility function. 
+
+Utility function for pairwise analyte separation as a function of their retention factors. The shaded contours represent the utility assigned to pairs of retention factors, based on three criteria: (i) selectivity, with a target ratio of 1.2; (ii) a minimum retention factor of 2 for the less retained analyte; and (iii) a maximum retention factor of 10 for the more retained analyte. The utility is calculated as the product of three smooth logistic functions, which provide gradual transitions around the specified criteria. Darker shading indicates higher utility.
 
 $$
 \begin{aligned}
@@ -187,64 +195,71 @@ U &=
 \end{aligned}
 $$
 
-![](../deliv/figures/manuscript/supplement/utylity-1.pdf)
+![](../deliv/figures/manuscript/supplement/utylity-1.png)
 {{< pagebreak >}}
 
 # Figure S3. Residuals
 
-![](../deliv/figures/manuscript/supplement/residuals.pdf)
+Individual weighted residuals (IWRES) versus organic modifier content and individual predicted retention. IWRES were calculated as the difference between observed and individual predicted log retention factors, divided by the residual error standard deviation. Individual predictions and residuals were summarized using the posterior median based on draws from the joint posterior distribution. The upper panel shows IWRES versus organic modifier content, while the lower panel shows IWRES versus individual predicted log retention factor. Points are colored according to column. Dashed horizontal lines indicate zero and ±5 IWRES.
+ 
+![](../deliv/figures/manuscript/supplement/residuals.png)
 {{< pagebreak >}}
 
 # Figure S4. GOF plots for 6 analytes
 
-![](../deliv/figures/manuscript/supplement/analyte-fits-example.pdf)
+Observed (points) and model-predicted (lines and shaded areas) retention factors for six alkylanilines, comprising three 4-n-alkylanilines and three N-alkylanilines, on the 300SB-C3, Bonus RP, Eclipse Plus C18, and HSS PFP columns. Lines represent the posterior median predictions, and shaded areas indicate the 90% credible intervals.
+
+![](../deliv/figures/manuscript/supplement/analyte-fits-example.png)
 {{< pagebreak >}}
 
 # Figure S5. Etas
 
-eta~a~ represents the deviation of an individual analyte’s parameter from its expected population-level value for a typical column, assuming no interactions.
+Pairwise relationships between analyte-specific random effects (η:analyte-specific deviations (between-analyte variability)) for logkw, S1, and logS2, and the octanol–water partition coefficient (LogP). Random effects represent deviations of individual analyte parameters from their expected population-level values for a typical column, in the absence of analyte–column interactions. Points are colored according to analyte charge.
 
-![](../deliv/figures/manuscript/supplement/etas.pdf)
+![](../deliv/figures/manuscript/supplement/etas.png)
 {{< pagebreak >}}
 
 # Figure S6. Kappas
 
-kappa~c~ represents the deviation of an individual analyte’s parameter from its expected population-level value for a typical analyte, assuming no interactions. The numbers correspond to specific columns (stationary phases). The legend is provided in Table 2S.
+Pairwise relationships between column-specific random effects (κ: olumn-specific deviations (between-column variability)) for the model parameters and column physicochemical properties, including carbon loading and pore size. Random effects represent deviations of individual column parameters from their expected population-level values for a typical analyte, in the absence of analyte–column interactions. Numbers identify individual columns (stationary phases), as listed in Table 2S. The plotted random effects correspond to posterior mean estimates.
 
-![](../deliv/figures/manuscript/supplement/kappas-1.pdf)
+![](../deliv/figures/manuscript/supplement/kappas-1.png)
 {{< pagebreak >}}
-![](../deliv/figures/manuscript/supplement/kappas-2.pdf)
+
+Pairwise relationships between column-specific analyte–column interaction standard deviations and column physicochemical properties, including carbon loading and pore size. The interaction standard deviations on a log scale (magnitude of residual analyte–column interaction variability) quantify residual analyte–column variability not explained by analyte identity, column identity, analyte lipophilicity (LogP), or column carbon loading (logCL). Their logarithms were modeled jointly using a multivariate normal distribution, allowing the magnitude of interaction variability to differ between columns. Points identify individual columns (stationary phases), as listed in Table 2S. Values represent posterior mean estimates.
+
+![](../deliv/figures/manuscript/supplement/kappas-2.png)
 {{< pagebreak >}}
 
 # Figure S7. Dzetas
 
-dzeta~a,c~ represents analyte-column interactions.
+Pairwise relationships between analyte-specific interaction effects ((\zeta: individual analyte–column interaction effects)) for logkw, S1, and logS2, and analyte lipophilicity (LogP), stratified by stationary phase. The interaction effects ((\zeta_{a,c})) represent residual deviations in analyte-specific parameters associated with individual analyte–column combinations, beyond those explained by the population-level effects and the modeled analyte and column characteristics. Points are colored according to analyte charge. Separate panels are shown for each stationary phase.
 
-![](../deliv/figures/manuscript/supplement/dzeta-1.pdf)
+![](../deliv/figures/manuscript/supplement/dzeta-1.png)
 {{< pagebreak >}}
-![](../deliv/figures/manuscript/supplement/dzeta-2.pdf)
+![](../deliv/figures/manuscript/supplement/dzeta-2.png)
 {{< pagebreak >}}
-![](../deliv/figures/manuscript/supplement/dzeta-3.pdf)
+![](../deliv/figures/manuscript/supplement/dzeta-3.png)
 {{< pagebreak >}}
-![](../deliv/figures/manuscript/supplement/dzeta-4.pdf)
+![](../deliv/figures/manuscript/supplement/dzeta-4.png)
 {{< pagebreak >}}
-![](../deliv/figures/manuscript/supplement/dzeta-5.pdf)
+![](../deliv/figures/manuscript/supplement/dzeta-5.png)
 {{< pagebreak >}}
-![](../deliv/figures/manuscript/supplement/dzeta-6.pdf)
+![](../deliv/figures/manuscript/supplement/dzeta-6.png)
 {{< pagebreak >}}
-![](../deliv/figures/manuscript/supplement/dzeta-7.pdf)
+![](../deliv/figures/manuscript/supplement/dzeta-7.png)
 {{< pagebreak >}}
-![](../deliv/figures/manuscript/supplement/dzeta-8.pdf)
+![](../deliv/figures/manuscript/supplement/dzeta-8.png)
 {{< pagebreak >}}
-![](../deliv/figures/manuscript/supplement/dzeta-9.pdf)
+![](../deliv/figures/manuscript/supplement/dzeta-9.png)
 {{< pagebreak >}}
-![](../deliv/figures/manuscript/supplement/dzeta-10.pdf)
+![](../deliv/figures/manuscript/supplement/dzeta-10.png)
 {{< pagebreak >}}
-![](../deliv/figures/manuscript/supplement/dzeta-11.pdf)
+![](../deliv/figures/manuscript/supplement/dzeta-11.png)
 {{< pagebreak >}}
-![](../deliv/figures/manuscript/supplement/dzeta-12.pdf)
+![](../deliv/figures/manuscript/supplement/dzeta-12.png)
 {{< pagebreak >}}
-![](../deliv/figures/manuscript/supplement/dzeta-13.pdf)
+![](../deliv/figures/manuscript/supplement/dzeta-13.png)
 {{< pagebreak >}}
 
 

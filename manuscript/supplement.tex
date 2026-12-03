@@ -84,6 +84,8 @@
 \setlength{\tabcolsep}{3pt}
 \usepackage{longtable}
 \usepackage{array}
+\usepackage{fancyhdr}
+\renewcommand{\thepage}{S\arabic{page}}
 \makeatletter
 \makeatother
 \makeatletter
@@ -164,10 +166,10 @@ Between-Analyte and Between-Column Variability}
                   80-416 Gdańsk, Poland
               }
       
-\date{2026-07-27}
+\date{2026-12-03}
 \begin{document}
 \maketitle
-\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[frame hidden, boxrule=0pt, borderline west={3pt}{0pt}{shadecolor}, sharp corners, breakable, enhanced, interior hidden]}{\end{tcolorbox}}\fi
+\ifdefined\Shaded\renewenvironment{Shaded}{\begin{tcolorbox}[boxrule=0pt, frame hidden, enhanced, sharp corners, borderline west={3pt}{0pt}{shadecolor}, breakable, interior hidden]}{\end{tcolorbox}}\fi
 
 \renewcommand*\contentsname{Table of contents}
 {
@@ -647,6 +649,9 @@ omega\_d3[13] & 0.01110 & 0.011 & 0.005 & 0.005 & 0.002500 & 0.0189 & 1.00 & 941
 \section{Table S2. Column
 Characteristic}\label{table-s2.-column-characteristic}}
 
+Columns considered in this study and their basic physicochemical
+properties.
+
 \begin{table}[H]
 \centering\begingroup\fontsize{7}{9}\selectfont
 
@@ -679,13 +684,26 @@ No & Phase & PS & Ligand & Endcapping & CL & mm.x.mm..um & Other & Abbr.\\
 \hypertarget{figure-s1.-raw-data.}{%
 \section{Figure S1. Raw data.}\label{figure-s1.-raw-data.}}
 
-\includegraphics{../deliv/figures/manuscript/supplement/raw-data.pdf}
+Logarithm of the retention factor versus organic modifier content,
+stratified by column. Lines represent individual analyte retention
+profiles.
+
+\includegraphics{../deliv/figures/manuscript/supplement/raw-data.png}
 
 \newpage{}
 
 \hypertarget{figure-s2.-utility-function.}{%
 \section{Figure S2. Utility
 function.}\label{figure-s2.-utility-function.}}
+
+Utility function for pairwise analyte separation as a function of their
+retention factors. The shaded contours represent the utility assigned to
+pairs of retention factors, based on three criteria: (i) selectivity,
+with a target ratio of 1.2; (ii) a minimum retention factor of 2 for the
+less retained analyte; and (iii) a maximum retention factor of 10 for
+the more retained analyte. The utility is calculated as the product of
+three smooth logistic functions, which provide gradual transitions
+around the specified criteria. Darker shading indicates higher utility.
 
 \[
 \begin{aligned}
@@ -701,14 +719,25 @@ U &=
 \end{aligned}
 \]
 
-\includegraphics{../deliv/figures/manuscript/supplement/utylity-1.pdf}
+\includegraphics{../deliv/figures/manuscript/supplement/utylity-1.png}
 
 \newpage{}
 
 \hypertarget{figure-s3.-residuals}{%
 \section{Figure S3. Residuals}\label{figure-s3.-residuals}}
 
-\includegraphics{../deliv/figures/manuscript/supplement/residuals.pdf}
+Individual weighted residuals (IWRES) versus organic modifier content
+and individual predicted retention. IWRES were calculated as the
+difference between observed and individual predicted log retention
+factors, divided by the residual error standard deviation. Individual
+predictions and residuals were summarized using the posterior median
+based on draws from the joint posterior distribution. The upper panel
+shows IWRES versus organic modifier content, while the lower panel shows
+IWRES versus individual predicted log retention factor. Points are
+colored according to column. Dashed horizontal lines indicate zero and
+±5 IWRES.
+
+\includegraphics{../deliv/figures/manuscript/supplement/residuals.png}
 
 \newpage{}
 
@@ -716,92 +745,125 @@ U &=
 \section{Figure S4. GOF plots for 6
 analytes}\label{figure-s4.-gof-plots-for-6-analytes}}
 
-\includegraphics{../deliv/figures/manuscript/supplement/analyte-fits-example.pdf}
+Observed (points) and model-predicted (lines and shaded areas) retention
+factors for six alkylanilines, comprising three 4-n-alkylanilines and
+three N-alkylanilines, on the 300SB-C3, Bonus RP, Eclipse Plus C18, and
+HSS PFP columns. Lines represent the posterior median predictions, and
+shaded areas indicate the 90\% credible intervals.
+
+\includegraphics{../deliv/figures/manuscript/supplement/analyte-fits-example.png}
 
 \newpage{}
 
 \hypertarget{figure-s5.-etas}{%
 \section{Figure S5. Etas}\label{figure-s5.-etas}}
 
-eta\textsubscript{a} represents the deviation of an individual analyte's
-parameter from its expected population-level value for a typical column,
-assuming no interactions.
+Pairwise relationships between analyte-specific random effects
+(η:analyte-specific deviations (between-analyte variability)) for logkw,
+S1, and logS2, and the octanol--water partition coefficient (LogP).
+Random effects represent deviations of individual analyte parameters
+from their expected population-level values for a typical column, in the
+absence of analyte--column interactions. Points are colored according to
+analyte charge.
 
-\includegraphics{../deliv/figures/manuscript/supplement/etas.pdf}
+\includegraphics{../deliv/figures/manuscript/supplement/etas.png}
 
 \newpage{}
 
 \hypertarget{figure-s6.-kappas}{%
 \section{Figure S6. Kappas}\label{figure-s6.-kappas}}
 
-kappa\textsubscript{c} represents the deviation of an individual
-analyte's parameter from its expected population-level value for a
-typical analyte, assuming no interactions. The numbers correspond to
-specific columns (stationary phases). The legend is provided in Table
-2S.
+Pairwise relationships between column-specific random effects (κ:
+olumn-specific deviations (between-column variability)) for the model
+parameters and column physicochemical properties, including carbon
+loading and pore size. Random effects represent deviations of individual
+column parameters from their expected population-level values for a
+typical analyte, in the absence of analyte--column interactions. Numbers
+identify individual columns (stationary phases), as listed in Table 2S.
+The plotted random effects correspond to posterior mean estimates.
 
-\includegraphics{../deliv/figures/manuscript/supplement/kappas-1.pdf}
+\includegraphics{../deliv/figures/manuscript/supplement/kappas-1.png}
 
 \newpage{}
 
-\includegraphics{../deliv/figures/manuscript/supplement/kappas-2.pdf}
+Pairwise relationships between column-specific analyte--column
+interaction standard deviations and column physicochemical properties,
+including carbon loading and pore size. The interaction standard
+deviations on a log scale (magnitude of residual analyte--column
+interaction variability) quantify residual analyte--column variability
+not explained by analyte identity, column identity, analyte
+lipophilicity (LogP), or column carbon loading (logCL). Their logarithms
+were modeled jointly using a multivariate normal distribution, allowing
+the magnitude of interaction variability to differ between columns.
+Points identify individual columns (stationary phases), as listed in
+Table 2S. Values represent posterior mean estimates.
+
+\includegraphics{../deliv/figures/manuscript/supplement/kappas-2.png}
 
 \newpage{}
 
 \hypertarget{figure-s7.-dzetas}{%
 \section{Figure S7. Dzetas}\label{figure-s7.-dzetas}}
 
-dzeta\textsubscript{a,c} represents analyte-column interactions.
+Pairwise relationships between analyte-specific interaction effects
+((\zeta: individual analyte--column interaction effects)) for logkw, S1,
+and logS2, and analyte lipophilicity (LogP), stratified by stationary
+phase. The interaction effects ((\zeta\_\{a,c\})) represent residual
+deviations in analyte-specific parameters associated with individual
+analyte--column combinations, beyond those explained by the
+population-level effects and the modeled analyte and column
+characteristics. Points are colored according to analyte charge.
+Separate panels are shown for each stationary phase.
 
-\includegraphics{../deliv/figures/manuscript/supplement/dzeta-1.pdf}
-
-\newpage{}
-
-\includegraphics{../deliv/figures/manuscript/supplement/dzeta-2.pdf}
-
-\newpage{}
-
-\includegraphics{../deliv/figures/manuscript/supplement/dzeta-3.pdf}
-
-\newpage{}
-
-\includegraphics{../deliv/figures/manuscript/supplement/dzeta-4.pdf}
+\includegraphics{../deliv/figures/manuscript/supplement/dzeta-1.png}
 
 \newpage{}
 
-\includegraphics{../deliv/figures/manuscript/supplement/dzeta-5.pdf}
+\includegraphics{../deliv/figures/manuscript/supplement/dzeta-2.png}
 
 \newpage{}
 
-\includegraphics{../deliv/figures/manuscript/supplement/dzeta-6.pdf}
+\includegraphics{../deliv/figures/manuscript/supplement/dzeta-3.png}
 
 \newpage{}
 
-\includegraphics{../deliv/figures/manuscript/supplement/dzeta-7.pdf}
+\includegraphics{../deliv/figures/manuscript/supplement/dzeta-4.png}
 
 \newpage{}
 
-\includegraphics{../deliv/figures/manuscript/supplement/dzeta-8.pdf}
+\includegraphics{../deliv/figures/manuscript/supplement/dzeta-5.png}
 
 \newpage{}
 
-\includegraphics{../deliv/figures/manuscript/supplement/dzeta-9.pdf}
+\includegraphics{../deliv/figures/manuscript/supplement/dzeta-6.png}
 
 \newpage{}
 
-\includegraphics{../deliv/figures/manuscript/supplement/dzeta-10.pdf}
+\includegraphics{../deliv/figures/manuscript/supplement/dzeta-7.png}
 
 \newpage{}
 
-\includegraphics{../deliv/figures/manuscript/supplement/dzeta-11.pdf}
+\includegraphics{../deliv/figures/manuscript/supplement/dzeta-8.png}
 
 \newpage{}
 
-\includegraphics{../deliv/figures/manuscript/supplement/dzeta-12.pdf}
+\includegraphics{../deliv/figures/manuscript/supplement/dzeta-9.png}
 
 \newpage{}
 
-\includegraphics{../deliv/figures/manuscript/supplement/dzeta-13.pdf}
+\includegraphics{../deliv/figures/manuscript/supplement/dzeta-10.png}
+
+\newpage{}
+
+\includegraphics{../deliv/figures/manuscript/supplement/dzeta-11.png}
+
+\newpage{}
+
+\includegraphics{../deliv/figures/manuscript/supplement/dzeta-12.png}
+
+\newpage{}
+
+\includegraphics{../deliv/figures/manuscript/supplement/dzeta-13.png}
 
 \newpage{}
 
@@ -825,7 +887,7 @@ Environment}\label{original-computing-environment}}
 \begin{verbatim}
 R version 4.3.1 (2023-06-16 ucrt)
 Platform: x86_64-w64-mingw32/x64 (64-bit)
-Running under: Windows 10 x64 (build 19045)
+Running under: Windows 11 x64 (build 26300)
 
 Matrix products: default
 
